@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <defs>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#1e1b18" flood-opacity="0.08"/>
+    </filter>
+    <filter id="pillShadow" x="-10%" y="-20%" width="120%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="18" flood-color="#1e1b18" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Warm paper canvas -->
+  <rect width="1200" height="800" fill="#f7f4ee"/>
+
+  <!-- Subtle top header -->
+  <text x="80" y="72" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="28" font-weight="700" fill="#2c2620">Typing Toolbar</text>
+  <text x="80" y="102" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" fill="#7a6f64">Floating desktop toolbar &amp; mobile commands for distraction-free writing in Obsidian</text>
+
+  <!-- Editor Card -->
+  <rect x="80" y="132" width="1040" height="590" rx="20" fill="#ffffff" filter="url(#cardShadow)"/>
+
+  <!-- 1. Annotated paragraph + Hover Popover -->
+  <text x="130" y="205" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" fill="#2c2620">
+    Write clean prose with
+  </text>
+  <rect x="322" y="183" width="194" height="30" rx="6" fill="#eba842" fill-opacity="0.24"/>
+  <line x1="324" y1="213" x2="514" y2="213" stroke="#c4801e" stroke-width="2" stroke-dasharray="3 3"/>
+  <text x="330" y="205" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" fill="#2c2620">footnote annotations</text>
+  <circle cx="528" cy="194" r="10" fill="#f1ece4"/>
+  <text x="524" y="199" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#7a6f64">1</text>
+  <text x="546" y="205" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" fill="#2c2620">.</text>
+
+  <!-- Hover Popover Card -->
+  <rect x="650" y="156" width="380" height="102" rx="14" fill="#ffffff" stroke="#ebe5dc" stroke-width="1" filter="url(#cardShadow)"/>
+  <rect x="670" y="172" width="76" height="24" rx="12" fill="#eba842" fill-opacity="0.24"/>
+  <circle cx="684" cy="184" r="4" fill="#d98a26"/>
+  <text x="695" y="188" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#5c4620">Note 1</text>
+  <text x="670" y="222" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" fill="#2c2620">Stored in pure Markdown. Supports</text>
+  <text x="670" y="244" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="500" fill="#5b6ee1" text-decoration="underline">[[Design Notes]]</text>
+  <text x="794" y="244" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" fill="#7a6f64"> &amp; jump-back.</text>
+
+  <!-- 2. Visual Foldable Callout Block (no left border!) -->
+  <rect x="130" y="282" width="940" height="110" rx="14" fill="#4e98e0" fill-opacity="0.1"/>
+  <text x="150" y="317" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" fill="#2b6cb0">▾</text>
+  <rect x="170" y="298" width="66" height="26" rx="13" fill="#4e98e0" fill-opacity="0.18"/>
+  <text x="188" y="316" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#2b6cb0">Note</text>
+  <text x="252" y="316" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#2c2620">Visual Foldable Callout</text>
+  <text x="150" y="354" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" fill="#4a433c">Edit title, type, and body directly in place — paste images and links without seeing raw Markdown fences.</text>
+  <text x="150" y="376" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#7a6f64">Click the arrow to fold/unfold, or enable "Collapse by default" in settings.</text>
+
+  <!-- 3. Visual Two-Column Cards -->
+  <rect x="130" y="416" width="460" height="148" rx="14" fill="#f5f2ec"/>
+  <text x="154" y="452" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#2c2620">Left Column</text>
+  <text x="154" y="482" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" fill="#595047">Click anywhere to edit inline.</text>
+  <text x="154" y="508" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" fill="#595047">Paste or drop images directly — they stay</text>
+  <text x="154" y="532" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" fill="#595047">rendered as visual previews while editing.</text>
+
+  <rect x="610" y="416" width="460" height="148" rx="14" fill="#f5f2ec"/>
+  <text x="634" y="452" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#2c2620">Right Column</text>
+  <text x="634" y="482" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" fill="#595047">Top-right one-click copy per column.</text>
+  <text x="634" y="508" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" fill="#595047">Supports [[wikilinks]], headings, lists,</text>
+  <text x="634" y="532" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" fill="#595047">and full Obsidian Markdown rendering.</text>
+
+  <!-- 4. Floating Pill Bottom Toolbar -->
+  <rect x="235" y="618" width="730" height="58" rx="16" fill="#fbf9f5" stroke="#e5ddd0" stroke-width="1" filter="url(#pillShadow)"/>
+
+  <!-- Toolbar button slots (13 icons represented cleanly) -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#595047" text-anchor="middle">
+    <rect x="255" y="630" width="42" height="34" rx="9" fill="#efeae0"/>
+    <text x="276" y="651" font-weight="600">↶</text>
+    <text x="328" y="651" font-weight="600">↷</text>
+    <text x="380" y="651">Clr</text>
+    <text x="432" y="651">¶</text>
+    <text x="484" y="651">⇄</text>
+    <text x="536" y="651">⊞</text>
+    <text x="588" y="651">❝</text>
+    <text x="640" y="651">{ }</text>
+    <text x="692" y="651">&lt;/&gt;</text>
+    <rect x="722" y="630" width="44" height="34" rx="9" fill="#eba842" fill-opacity="0.22"/>
+    <text x="744" y="651" font-weight="600" fill="#9a6012">[^1]</text>
+    <text x="798" y="651">Note</text>
+    <text x="854" y="651">▯▯</text>
+    <text x="914" y="651">Tpl</text>
+  </g>
+
+  <!-- Footer caption -->
+  <text x="600" y="758" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" fill="#7a6f64">Desktop floating pill toolbar · Mobile native toolbar commands · Customizable icons &amp; commands</text>
+</svg>
