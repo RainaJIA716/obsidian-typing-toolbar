@@ -137,11 +137,23 @@ export class TypingToolbarSettingTab extends PluginSettingTab {
 
 		const listEl = containerEl.createDiv({ cls: "tt-items-list" });
 		const items = this.plugin.settings.items;
+		let dragId: string | null = null;
+
+		const clearDropIndicators = () => {
+			listEl.querySelectorAll(".tt-item-row").forEach((el) => {
+				el.removeClass("is-drop-before");
+				el.removeClass("is-drop-after");
+			});
+		};
 
 		items.forEach((item, index) => {
 			const row = listEl.createDiv({
 				cls: `tt-item-row${item.enabled ? "" : " is-disabled"}`,
+				attr: { draggable: "true", "data-item-id": item.id },
 			});
+
+			const grip = row.createSpan({ cls: "tt-drag-handle" });
+			setIcon(grip, "grip-vertical");
 
 			// Icon button (click to change icon)
 			const iconBtn = row.createEl("button", {
@@ -180,40 +192,8 @@ export class TypingToolbarSettingTab extends PluginSettingTab {
 				});
 			}
 
-			// Controls
+			// Controls (delete for custom commands + enable toggle)
 			const controls = row.createDiv({ cls: "tt-item-controls" });
-
-			const upBtn = controls.createEl("button", {
-				cls: "clickable-icon",
-				attr: {
-					type: "button",
-					"aria-label": strings.settings.moveUpTooltip,
-				},
-			});
-			setIcon(upBtn, "arrow-up");
-			if (index === 0) upBtn.disabled = true;
-			upBtn.addEventListener("click", () => {
-				if (index <= 0) return;
-				const [moved] = items.splice(index, 1);
-				items.splice(index - 1, 0, moved);
-				void this.plugin.saveSettings().then(() => this.display());
-			});
-
-			const downBtn = controls.createEl("button", {
-				cls: "clickable-icon",
-				attr: {
-					type: "button",
-					"aria-label": strings.settings.moveDownTooltip,
-				},
-			});
-			setIcon(downBtn, "arrow-down");
-			if (index === items.length - 1) downBtn.disabled = true;
-			downBtn.addEventListener("click", () => {
-				if (index >= items.length - 1) return;
-				const [moved] = items.splice(index, 1);
-				items.splice(index + 1, 0, moved);
-				void this.plugin.saveSettings().then(() => this.display());
-			});
 
 			if (item.kind === "command") {
 				const delBtn = controls.createEl("button", {
@@ -237,6 +217,53 @@ export class TypingToolbarSettingTab extends PluginSettingTab {
 			toggle.checked = item.enabled;
 			toggle.addEventListener("change", () => {
 				item.enabled = toggle.checked;
+				void this.plugin.saveSettings().then(() => this.display());
+			});
+
+			row.addEventListener("dragstart", (evt) => {
+				dragId = item.id;
+				row.addClass("is-dragging");
+				if (evt.dataTransfer) {
+					evt.dataTransfer.effectAllowed = "move";
+					evt.dataTransfer.setData("text/plain", item.id);
+				}
+			});
+
+			row.addEventListener("dragend", () => {
+				dragId = null;
+				row.removeClass("is-dragging");
+				clearDropIndicators();
+			});
+
+			row.addEventListener("dragover", (evt) => {
+				if (!dragId || dragId === item.id) return;
+				evt.preventDefault();
+				if (evt.dataTransfer) evt.dataTransfer.dropEffect = "move";
+				clearDropIndicators();
+				const rect = row.getBoundingClientRect();
+				const after = evt.clientY > rect.top + rect.height / 2;
+				row.addClass(after ? "is-drop-after" : "is-drop-before");
+			});
+
+			row.addEventListener("dragleave", () => {
+				row.removeClass("is-drop-before");
+				row.removeClass("is-drop-after");
+			});
+
+			row.addEventListener("drop", (evt) => {
+				evt.preventDefault();
+				const fromId = dragId || evt.dataTransfer?.getData("text/plain");
+				const dropAfter = row.hasClass("is-drop-after");
+				clearDropIndicators();
+				if (!fromId || fromId === item.id) return;
+
+				const fromIdx = items.findIndex((i) => i.id === fromId);
+				if (fromIdx < 0) return;
+				const [moved] = items.splice(fromIdx, 1);
+				const toIdx = items.findIndex((i) => i.id === item.id);
+				if (toIdx < 0) return;
+				items.splice(dropAfter ? toIdx + 1 : toIdx, 0, moved);
+
 				void this.plugin.saveSettings().then(() => this.display());
 			});
 		});

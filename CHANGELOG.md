@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Replaced up/down arrows in Settings with drag-and-drop reordering (`grip-vertical` handle + live drop indicator) that immediately updates the floating desktop toolbar on drop.
+
 ## 0.1.0
 
 Initial release of Typing Toolbar:
