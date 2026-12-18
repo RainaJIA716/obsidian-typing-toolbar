@@ -1,7 +1,7 @@
 {
   "id": "typing-toolbar",
   "name": "Typing Toolbar",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "minAppVersion": "1.8.7",
   "description": "Floating desktop toolbar and mobile commands: clear formatting, clean spaces, merge lines, visual two-column and foldable callout blocks, wikilink footnote annotations, and custom commands.",
   "author": "yujia",

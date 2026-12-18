@@ -404,6 +404,12 @@ body:not(.is-mobile) .tt-fn-backlink:hover {
 	margin: 8px 0 14px;
 }
 
+.tt-custom-list-setting {
+	display: block;
+	border-top: none;
+	padding-top: 0;
+}
+
 .tt-items-list {
 	display: flex;
 	flex-direction: column;

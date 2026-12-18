@@ -96,7 +96,7 @@ export function cleanSpacesAndBlankLines(text: string): string {
 		line = line.replace(CJK_SPACE_BEFORE, "$1");
 		// Strip space before ASCII closing punctuation and after opening brackets
 		line = line.replace(/ +([,.;:!?)\]}])/g, "$1");
-		line = line.replace(/([(\[{]) +/g, "$1");
+		line = line.replace(/([([{]) +/g, "$1");
 
 		if (line) {
 			cleanedLines.push(line);

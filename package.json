@@ -1,6 +1,6 @@
 {
   "name": "typing-toolbar",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Floating desktop typing toolbar and mobile-ready commands for Obsidian.",
   "main": "main.js",
   "scripts": {
@@ -15,5 +15,9 @@
     "esbuild": "^0.20.0",
     "obsidian": "latest",
     "typescript": "^5.4.0"
+  },
+  "dependencies": {
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.3"
   }
 }

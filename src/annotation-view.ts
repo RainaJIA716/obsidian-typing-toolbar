@@ -158,7 +158,7 @@ export function processAnnotatedMarks(
 		const link = next.querySelector("a.footnote-link");
 		const footnoteId =
 			link?.getAttribute("data-footref") ??
-			next.textContent?.replace(/[\[\]]/g, "").trim() ??
+			next.textContent?.replace(/[[\]]/g, "").trim() ??
 			"";
 		if (!footnoteId) return;
 

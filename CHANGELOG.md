@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2
+
+- Adopted Obsidian 1.13+ declarative `getSettingDefinitions()` API so settings appear in Settings search (with `display()` fallback for older versions).
+- Listed `@codemirror/view` and `@codemirror/state` explicitly in `package.json` dependencies (still externalized at bundle time).
+- Removed unnecessary regex bracket escapes to clear all Community Plugins automated review warnings (0 Errors, 0 Warnings).
+
 ## 0.1.1
 
 - Replaced up/down arrows in Settings with drag-and-drop reordering (`grip-vertical` handle + live drop indicator) that immediately updates the floating desktop toolbar on drop.
